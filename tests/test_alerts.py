@@ -102,3 +102,19 @@ async def test_alert_watcher_handles_flood_wait_and_retries(
     assert notifier.attempts == 2
     assert notified_ids == [sample_alert.id]
     assert len(notifier.sent_messages) == 1
+
+
+def test_matches_alert_without_target_price_matches_any_offer_price(
+    sample_offer: ExtractedOffer,
+) -> None:
+    """Match any price when PriceAlert.target_price is None."""
+    any_price_alert = PriceAlert(
+        id=10,
+        user_id=101,
+        product_keyword="nitro v15",
+        target_price=None,
+        active=True,
+    )
+
+    assert matches_alert(sample_offer, any_price_alert) is True
+

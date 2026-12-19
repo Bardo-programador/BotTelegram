@@ -2,6 +2,7 @@
 
 from decimal import Decimal
 from pathlib import Path
+import sqlite3
 
 from bot_telegram.models import ExtractedOffer, OfferSearchQuery, PriceAlert
 from bot_telegram.repository import AlertRepository, OfferRepository
@@ -118,3 +119,45 @@ def test_alert_repository_removes_only_owned_alert(
 
     assert repo.remove_alert(user_id=101, alert_id=created.id) is True
     assert repo.list_user_alerts(101) == []
+
+
+def test_alert_repository_migrates_not_null_target_price_and_persists_none(
+    sqlite_db_path: Path,
+) -> None:
+    """Migrate legacy NOT NULL target_price column and allow alerts without target_price."""
+    with sqlite3.connect(sqlite_db_path) as conn:
+        conn.execute(
+            """
+            CREATE TABLE alerts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                product_keyword TEXT NOT NULL,
+                target_price REAL NOT NULL,
+                active INTEGER NOT NULL DEFAULT 1,
+                created_at TEXT
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO alerts (user_id, product_keyword, target_price, active, created_at)
+            VALUES (101, 'Monitor', 900.0, 1, '2026-12-15T20:00:00+00:00')
+            """
+        )
+
+    repo = AlertRepository(sqlite_db_path)
+    repo.init_db()
+
+    created_any_price = repo.create_alert(
+        PriceAlert(user_id=101, product_keyword="Fone Bluetooth", target_price=None)
+    )
+    alerts = repo.list_user_alerts(101)
+
+    assert created_any_price.id is not None
+    assert created_any_price.target_price is None
+    assert len(alerts) == 2
+    assert alerts[0].product_keyword == "Monitor"
+    assert alerts[0].target_price == Decimal("900.0")
+    assert alerts[1].product_keyword == "Fone Bluetooth"
+    assert alerts[1].target_price is None
+

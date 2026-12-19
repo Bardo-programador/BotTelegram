@@ -1,155 +1,193 @@
 <mxfile host="Electron">
-  <diagram name="Page-1" id="c_qdNnsz-qr8GVj40HOS">
-    <mxGraphModel dx="1943" dy="1664" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+  <diagram name="Arquitetura Atual (IE + LLM + Embeddings)" id="c_qdNnsz-qr8GVj40HOS">
+    <mxGraphModel dx="810" dy="498" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="920" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
-          <mxGeometry height="60" width="120" x="-120" y="170" as="geometry" />
+        <mxCell id="title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;" value="&lt;b&gt;BotTelegram — Arquitetura Atual: Ingestão LLM + Busca Híbrida (IE Determinístico + Embeddings bge-m3)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="38" width="1540" x="30" y="16" as="geometry" />
         </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="UserBot" vertex="1">
-          <mxGeometry height="30" width="60" x="-90" y="180" as="geometry" />
+        <mxCell id="zone_external" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#888888;dashed=1;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=8;fontSize=13;" value="&lt;b&gt;Telegram (Externo)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="810" width="200" x="30" y="70" as="geometry" />
         </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-14" edge="1" parent="1" source="wZ75DwpWDrcRyHrrh0Yh-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wZ75DwpWDrcRyHrrh0Yh-4">
+        <mxCell id="zone_tg_adapters" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6c8ebf;dashed=1;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=8;fontSize=13;" value="&lt;b&gt;Adapters Telegram&lt;/b&gt;" vertex="1">
+          <mxGeometry height="810" width="235" x="255" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_core" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#82b366;dashed=1;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=8;fontSize=13;" value="&lt;b&gt;Core Domain &amp;amp; Worker Assíncrono (Processo Único — main.py / worker.py)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="810" width="690" x="515" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_llm_obs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#9673a6;dashed=1;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=8;fontSize=13;" value="&lt;b&gt;Ollama Local, Dataset &amp;amp; Observabilidade&lt;/b&gt;" vertex="1">
+          <mxGeometry height="810" width="340" x="1230" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="tg_groups_bg1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="" vertex="1">
+          <mxGeometry height="74" width="168" x="40" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="tg_groups_bg2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="" vertex="1">
+          <mxGeometry height="74" width="168" x="46" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="tg_groups" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Grupos de Promoções&lt;/b&gt;&lt;br/&gt;Canais Monitorados" vertex="1">
+          <mxGeometry height="74" width="168" x="52" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="tg_user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Usuário&lt;/b&gt;&lt;br/&gt;Chat Privado Telegram" vertex="1">
+          <mxGeometry height="88" width="168" x="46" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="userbot_adapter" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;UserBot Adapter&lt;/b&gt;&lt;br/&gt;Telethon (MTProto) + URLs ocultas&lt;br/&gt;&lt;i&gt;adapters/telegram_userbot.py&lt;/i&gt;" vertex="1">
+          <mxGeometry height="74" width="198" x="273" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="official_bot_adapter" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Official Bot Adapter&lt;/b&gt;&lt;br/&gt;Bot API Polling + Notifier&lt;br/&gt;(Allowlist user_id)&lt;br/&gt;&lt;i&gt;adapters/telegram_bot.py&lt;/i&gt;" vertex="1">
+          <mxGeometry height="122" width="198" x="273" y="592" as="geometry" />
+        </mxCell>
+        <mxCell id="ingestion_svc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;PromoIngestionService&lt;/b&gt;&lt;br/&gt;Filtra allowed_chat_ids&lt;br/&gt;&lt;i&gt;ingestion.py&lt;/i&gt;" vertex="1">
+          <mxGeometry height="74" width="225" x="540" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_queue" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;b&gt;Fila Assíncrona&lt;/b&gt;&lt;br/&gt;asyncio.Queue (maxsize=500)" vertex="1">
+          <mxGeometry height="66" width="185" x="560" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="cleaner_mod" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Limpeza &amp;amp; Filtro&lt;/b&gt;&lt;br/&gt;Remove ruído / chars invisíveis&lt;br/&gt;&lt;i&gt;cleaner.py&lt;/i&gt;" vertex="1">
+          <mxGeometry height="76" width="225" x="540" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="alert_watcher" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;PriceAlertWatcher&lt;/b&gt;&lt;br/&gt;Match keyword &amp;amp; preço + FloodWait&lt;br/&gt;&lt;i&gt;alerts.py&lt;/i&gt;" vertex="1">
+          <mxGeometry height="84" width="225" x="540" y="478" as="geometry" />
+        </mxCell>
+        <mxCell id="promo_bot_svc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;PromoBotService&lt;/b&gt;&lt;br/&gt;/alerta, /alertas, /remover, /id&lt;br/&gt;&amp;amp; Busca Híbrida&lt;br/&gt;&lt;i&gt;bot.py&lt;/i&gt;" vertex="1">
+          <mxGeometry height="98" width="225" x="540" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="query_ie" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;IE Determinístico (Regex)&lt;/b&gt;&lt;br/&gt;Extrai max_price, store, cupom&lt;br/&gt;e limpa product_keyword&lt;br/&gt;&lt;i&gt;query_ie.py&lt;/i&gt;" vertex="1">
+          <mxGeometry height="96" width="225" x="540" y="752" as="geometry" />
+        </mxCell>
+        <mxCell id="offer_extractor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;OfferExtractor + Worker&lt;/b&gt;&lt;br/&gt;Normaliza BRL → JSON Schema →&lt;br/&gt;Trava 100x &amp;amp; Pydantic v2&lt;br/&gt;&lt;i&gt;extractor.py / worker.py&lt;/i&gt;" vertex="1">
+          <mxGeometry height="98" width="265" x="915" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="hybrid_scorer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Score Híbrido&lt;/b&gt;&lt;br/&gt;Cosseno + Sinônimos PT↔EN&lt;br/&gt;+ Códigos (cutoff ≥ 0.56)&lt;br/&gt;&lt;i&gt;embeddings.py&lt;/i&gt;" vertex="1">
+          <mxGeometry height="86" width="265" x="915" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="repositories" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Offer &amp;amp; Alert Repositories&lt;/b&gt;&lt;br/&gt;SQL WHERE (preço/loja/cupom)&lt;br/&gt;+ Dedup + Ranking Semântico&lt;br/&gt;&lt;i&gt;repository.py&lt;/i&gt;" vertex="1">
+          <mxGeometry height="92" width="265" x="915" y="488" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=center;" value="&lt;b&gt;SQLite WAL (data/bot.db)&lt;/b&gt;&lt;br/&gt;• offers (+ coluna embedding JSON)&lt;br/&gt;• alerts (regras por user_id)&lt;br/&gt;• Startup backfill &amp;amp; --replay-failed" vertex="1">
+          <mxGeometry height="130" width="255" x="920" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="eval_dataset" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=16;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;data/eval_samples.jsonl&lt;/b&gt;&lt;br/&gt;Texto bruto + JSON (valid true/false)&lt;br/&gt;&lt;i&gt;Reprocessável via --replay-failed&lt;/i&gt;" vertex="1">
+          <mxGeometry height="78" width="290" x="1255" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="ollama_llm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;Ollama Chat — granite4.1:3b&lt;/b&gt;&lt;br/&gt;POST /api/chat (JSON Schema)&lt;br/&gt;Texto livre → JSON de oferta&lt;br/&gt;&lt;i&gt;adapters/llm_client.py (OllamaLLMClient)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="96" width="290" x="1255" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="ollama_embed" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;Ollama Embed — bge-m3&lt;/b&gt;&lt;br/&gt;POST /api/embed (Multilíngue)&lt;br/&gt;• product → vetor (ingestão/backfill)&lt;br/&gt;• product_keyword → vetor (busca)&lt;br/&gt;&lt;i&gt;adapters/llm_client.py (OllamaEmbeddingClient)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="118" width="290" x="1255" y="388" as="geometry" />
+        </mxCell>
+        <mxCell id="observability_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;spacingLeft=10;" value="&lt;b&gt;Config &amp;amp; Observabilidade&lt;/b&gt;&lt;br/&gt;• Settings (.env) — &lt;i&gt;config.py&lt;/i&gt;&lt;br/&gt;• Logs JSON (trace_id, latency_ms)&lt;br/&gt;• Redação de segredos — &lt;i&gt;observability.py&lt;/i&gt;&lt;br/&gt;• Healthcheck Ollama no startup" vertex="1">
+          <mxGeometry height="130" width="290" x="1255" y="592" as="geometry" />
+        </mxCell>
+        <mxCell id="e_groups_userbot" edge="1" parent="1" source="tg_groups" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="userbot_adapter" value="Mensagens">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-58" connectable="0" parent="wZ75DwpWDrcRyHrrh0Yh-14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Escutar&lt;div&gt;Mensagens&lt;/div&gt;" vertex="1">
-          <mxGeometry relative="1" x="0.0061" y="1" as="geometry">
-            <mxPoint as="offset" />
+        <mxCell id="e_userbot_ingestion" edge="1" parent="1" source="userbot_adapter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ingestion_svc" value="RawPromoMessage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ingestion_queue" edge="1" parent="1" source="ingestion_svc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="msg_queue" value="put()">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_queue_cleaner" edge="1" parent="1" source="msg_queue" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="cleaner_mod" value="worker.py">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cleaner_extractor" edge="1" parent="1" source="cleaner_mod" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="offer_extractor" value="Candidato limpo">
+          <mxGeometry relative="1" x="0.0504" as="geometry">
+            <Array as="points">
+              <mxPoint x="765" y="400" />
+              <mxPoint x="800" y="400" />
+              <mxPoint x="800" y="279" />
+            </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-8" parent="1" style="whiteSpace=wrap;html=1;" value="" vertex="1">
-          <mxGeometry height="60" width="120" x="55" y="-80" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-9" parent="1" style="whiteSpace=wrap;html=1;" value="" vertex="1">
-          <mxGeometry height="60" width="120" x="80" y="-50" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
-          <mxGeometry height="60" width="120" x="115" y="-20" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-13" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Grupo Promoções" vertex="1">
-          <mxGeometry height="30" width="60" x="85" y="-110" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-17" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;rotation=90;" value="" vertex="1">
-          <mxGeometry height="120" width="60" x="-90" y="260" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-18" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Fila de Mensagens" vertex="1">
-          <mxGeometry height="30" width="60" x="-100" y="305" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-19" edge="1" parent="1" source="wZ75DwpWDrcRyHrrh0Yh-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wZ75DwpWDrcRyHrrh0Yh-17">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-20" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Envia Mensagens" vertex="1">
-          <mxGeometry height="30" width="60" x="-50" y="245" as="geometry" />
-        </mxCell>
-        <mxCell id="y95NKzl8-rZ0gPJS-Ydp-1" edge="1" parent="1" source="wZ75DwpWDrcRyHrrh0Yh-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=-0.02;entryY=0.161;entryDx=0;entryDy=0;entryPerimeter=0;" target="wZ75DwpWDrcRyHrrh0Yh-39">
-          <mxGeometry relative="1" x="-0.6509" as="geometry">
-            <mxPoint x="110" y="470" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="y95NKzl8-rZ0gPJS-Ydp-2" connectable="0" parent="y95NKzl8-rZ0gPJS-Ydp-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Envio de Plain-text" vertex="1">
-          <mxGeometry relative="1" x="-0.6509" y="2" as="geometry">
-            <mxPoint x="83" y="2" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-22" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Limpeza de Mensagem" vertex="1">
-          <mxGeometry height="45" width="120" x="-80" y="390" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-24" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="" vertex="1">
-          <mxGeometry height="80" width="60" x="175" y="550" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-27" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="DB&lt;div&gt;Preços&lt;/div&gt;" vertex="1">
-          <mxGeometry height="30" width="60" x="175" y="590" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-29" edge="1" parent="1" source="wZ75DwpWDrcRyHrrh0Yh-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.16;entryY=0.03;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wZ75DwpWDrcRyHrrh0Yh-22">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-38" edge="1" parent="1" source="wZ75DwpWDrcRyHrrh0Yh-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wZ75DwpWDrcRyHrrh0Yh-36">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-33" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Bot de Mensagens" vertex="1">
-          <mxGeometry height="60" width="120" x="300" y="560" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-34" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Envia Mensagens" vertex="1">
-          <mxGeometry height="30" width="60" x="370" y="650" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-46" edge="1" parent="1" source="wZ75DwpWDrcRyHrrh0Yh-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wZ75DwpWDrcRyHrrh0Yh-33">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-47" connectable="0" parent="wZ75DwpWDrcRyHrrh0Yh-46" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Interage" vertex="1">
-          <mxGeometry relative="1" x="-0.0204" y="1" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-36" parent="1" style="whiteSpace=wrap;html=1;" value="Usuário" vertex="1">
-          <mxGeometry height="60" width="120" x="300" y="710" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-60" edge="1" parent="1" source="wZ75DwpWDrcRyHrrh0Yh-39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wZ75DwpWDrcRyHrrh0Yh-59">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="y95NKzl8-rZ0gPJS-Ydp-3" connectable="0" parent="wZ75DwpWDrcRyHrrh0Yh-60" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Plain-text" vertex="1">
-          <mxGeometry relative="1" x="-0.0061" y="-2" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-65" edge="1" parent="1" source="wZ75DwpWDrcRyHrrh0Yh-39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wZ75DwpWDrcRyHrrh0Yh-64">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-66" connectable="0" parent="wZ75DwpWDrcRyHrrh0Yh-65" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Salvar&lt;div&gt;Alerta&lt;/div&gt;" vertex="1">
-          <mxGeometry relative="1" x="-0.3333" y="-3" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-39" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Backend" vertex="1">
-          <mxGeometry height="60" width="120" x="340" y="402.5" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-42" edge="1" parent="1" source="wZ75DwpWDrcRyHrrh0Yh-39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wZ75DwpWDrcRyHrrh0Yh-24">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="y95NKzl8-rZ0gPJS-Ydp-5" connectable="0" parent="wZ75DwpWDrcRyHrrh0Yh-42" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Salvar Promoções" vertex="1">
-          <mxGeometry relative="1" x="0.0221" y="1" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-44" edge="1" parent="1" source="wZ75DwpWDrcRyHrrh0Yh-39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.834;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wZ75DwpWDrcRyHrrh0Yh-33">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-54" connectable="0" parent="wZ75DwpWDrcRyHrrh0Yh-44" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Responder" vertex="1">
-          <mxGeometry relative="1" x="-0.4604" y="-1" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-48" edge="1" parent="1" source="wZ75DwpWDrcRyHrrh0Yh-39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wZ75DwpWDrcRyHrrh0Yh-39">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-51" connectable="0" parent="wZ75DwpWDrcRyHrrh0Yh-48" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Vigiar Alertas" vertex="1">
-          <mxGeometry relative="1" x="-0.0302" y="-1" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-52" edge="1" parent="1" source="wZ75DwpWDrcRyHrrh0Yh-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.157;entryY=1.001;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wZ75DwpWDrcRyHrrh0Yh-39">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-53" connectable="0" parent="wZ75DwpWDrcRyHrrh0Yh-52" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Requisitar" vertex="1">
-          <mxGeometry relative="1" x="-0.1297" y="2" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-62" edge="1" parent="1" source="wZ75DwpWDrcRyHrrh0Yh-59" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+        <mxCell id="e_extractor_eval" edge="1" parent="1" source="offer_extractor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=0.5;exitY=0;entryX=0;entryY=0.5;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eval_dataset" value="Grava amostra">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="369.66666666666674" y="400" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1048" y="157" />
+            </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-63" connectable="0" parent="wZ75DwpWDrcRyHrrh0Yh-62" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Structured Response" vertex="1">
-          <mxGeometry relative="1" x="0.2655" y="-1" as="geometry">
+        <mxCell id="e_extractor_llm" edge="1" parent="1" source="offer_extractor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=classic;endArrow=classic;exitX=1;exitY=0.5;entryX=0;entryY=0.5;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ollama_llm" value="Texto → JSON">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_extractor_embed" edge="1" parent="1" source="offer_extractor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=classic;endArrow=classic;exitX=1;exitY=0.8;entryX=0;entryY=0.25;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ollama_embed" value="offer.product → vetor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="308" />
+              <mxPoint x="1210" y="418" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_extractor_repo" edge="1" parent="1" source="offer_extractor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.15;exitY=1;entryX=0;entryY=0.35;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="repositories" value="save_offer(offer, embedding)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="954.8" y="345" />
+              <mxPoint x="890" y="345" />
+              <mxPoint x="890" y="520.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_alerts_repo" edge="1" parent="1" source="alert_watcher" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=classic;endArrow=classic;exitX=1;exitY=0.5;entryX=0;entryY=0.5;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="repositories" value="list_active_alerts()">
+          <mxGeometry relative="1" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-59" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Modelo LLM" vertex="1">
-          <mxGeometry height="60" width="120" x="340" y="165" as="geometry" />
+        <mxCell id="e_alerts_bot_adapter" edge="1" parent="1" source="alert_watcher" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=0.5;entryY=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="official_bot_adapter" value="Notifica (FloodWait retry)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="372" y="520" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="wZ75DwpWDrcRyHrrh0Yh-64" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="DB&lt;br&gt;Alertas" vertex="1">
-          <mxGeometry height="80" width="60" x="570" y="402.5" as="geometry" />
+        <mxCell id="e_user_to_bot" edge="1" parent="1" source="tg_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.39;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="official_bot_adapter" value="Pergunta / Comando">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_bot_to_user" edge="1" parent="1" source="official_bot_adapter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.74;entryX=1;entryY=0.77;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="tg_user" value="Resposta / Alerta">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_bot_adapter_svc" edge="1" parent="1" source="official_bot_adapter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=classic;endArrow=classic;exitX=1;exitY=0.55;entryX=0;entryY=0.5;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="promo_bot_svc" value="handle_incoming_text()">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_bot_svc_ie" edge="1" parent="1" source="promo_bot_svc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=classic;endArrow=classic;exitX=0.5;exitY=1;entryX=0.5;entryY=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="query_ie" value="1. Extrai filtros &amp;amp; termo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_bot_svc_embed" edge="1" parent="1" source="promo_bot_svc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=classic;endArrow=classic;exitX=1;exitY=0.82;entryX=0;entryY=0.72;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ollama_embed" value="2. product_keyword → vetor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="690" />
+              <mxPoint x="830" y="810" />
+              <mxPoint x="1215" y="810" />
+              <mxPoint x="1215" y="473" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_bot_svc_repo" edge="1" parent="1" source="promo_bot_svc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=classic;endArrow=classic;exitX=1;exitY=0.35;entryX=0;entryY=0.78;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="repositories" value="3. SQL + Busca Semântica / CRUD Alertas">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="644" />
+              <mxPoint x="840" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_repo_hybrid" edge="1" parent="1" source="repositories" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=classic;endArrow=classic;exitX=0.5;exitY=0;entryX=0.5;entryY=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="hybrid_scorer" value="Pontua vetores">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_repo_sqlite" edge="1" parent="1" source="repositories" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=classic;endArrow=classic;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="sqlite_db" value="SQL / WAL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mcCSvUiwDSrFaJQLD0EQ-1" edge="1" parent="1" source="alert_watcher" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="440" />
+            </Array>
+            <mxPoint x="850" y="520" as="sourcePoint" />
+            <mxPoint x="890" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mcCSvUiwDSrFaJQLD0EQ-2" connectable="0" parent="mcCSvUiwDSrFaJQLD0EQ-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Checa alertas ativos&lt;div&gt;com a nova oferta&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.3098" y="2" as="geometry">
+            <mxPoint x="-51" y="13" as="offset" />
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>

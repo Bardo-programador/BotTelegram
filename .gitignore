@@ -4,5 +4,10 @@ __pycache__/
 *.py[cod]
 .env
 *.db
+*.db-wal
+*.db-shm
 *.sqlite
 *.sqlite3
+*.session
+*.session-journal
+data/

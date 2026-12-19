@@ -68,7 +68,7 @@ class PriceAlert(BaseModel):
     id: int | None = None
     user_id: int
     product_keyword: str = Field(min_length=1)
-    target_price: Decimal = Field(gt=0)
+    target_price: Decimal | None = Field(default=None, gt=0)
     active: bool = True
     created_at: datetime | None = None
 

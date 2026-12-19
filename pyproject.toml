@@ -8,8 +8,13 @@ version = "0.1.0"
 description = "Telegram promotions monitor, structured deal extractor, local search, and price alert bot"
 requires-python = ">=3.13"
 dependencies = [
+    "httpx>=0.29.0",
     "pydantic>=2.10.0",
+    "telethon>=1.46.0",
 ]
+
+[project.scripts]
+bot-telegram = "bot_telegram.main:cli"
 
 [dependency-groups]
 dev = [

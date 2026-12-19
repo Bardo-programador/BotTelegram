@@ -1,8 +1,10 @@
 """Async tests for LLM-based structured deal extraction."""
 
 import json
+from datetime import UTC, datetime
+from decimal import Decimal
 
-from bot_telegram.extractor import OfferExtractor
+from bot_telegram.extractor import OfferExtractor, normalize_brl_prices_for_llm
 from bot_telegram.models import ExtractedOffer, RawPromoMessage
 from tests.conftest import FakeLLMClient
 
@@ -97,3 +99,36 @@ async def test_extractor_returns_none_when_llm_raises_error(
     offer = await extractor.extract(promo_notebook_msg)
 
     assert offer is None
+
+
+def test_normalize_brl_prices_for_llm_converts_brazilian_formats() -> None:
+    """Convert 'R$ 363,84' and 'R$ 4.299,90' into dot-decimal before prompting the LLM."""
+    raw = "Fone Q30 💰 R$ 363,84 no pix ou R$ 4.299,90 e R$ 3.035"
+    normalized = normalize_brl_prices_for_llm(raw)
+    assert "R$ 363.84" in normalized
+    assert "R$ 4299.90" in normalized
+    assert "R$ 3035.00" in normalized
+
+
+async def test_extractor_reconciles_100x_comma_stripped_price() -> None:
+    """Repair 100x price errors (e.g. 36384.0 instead of 363.84) against message BRL amounts."""
+    msg = RawPromoMessage(
+        chat_id=-1003798721029,
+        message_id=180441,
+        text="Fone de Ouvido soundcore Q30 Anker 💰 R$ 363,84 no pix https://amzn.to/3TJPYYu",
+        received_at=datetime(2026, 12, 15, 21, 0, 0, tzinfo=UTC),
+    )
+    bad_100x_payload = json.dumps(
+        {
+            "product": "Fone de Ouvido soundcore Q30 Anker",
+            "price_cash": "36384.0",
+            "url": "https://amzn.to/3TJPYYu",
+        }
+    )
+    extractor = OfferExtractor(llm_client=FakeLLMClient(bad_100x_payload))
+
+    offer = await extractor.extract(msg)
+
+    assert offer is not None
+    assert offer.price_cash == Decimal("363.84")
+
