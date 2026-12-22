@@ -134,6 +134,6 @@ uv run pytest
 
 ## Additional Documentation
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) — detailed overview of the hexagonal architecture, concurrency model, and SQLite schema (in Portuguese).
+- [ARCHITECTURE.md](ARCHITECTURE.md) — detailed overview of the hexagonal architecture, concurrency model, and SQLite schema.
 - [BotTelegram.drawio](BotTelegram.drawio) — system architecture diagram.
 - [REPORT.md](REPORT.md) — technical project report (in Portuguese).
